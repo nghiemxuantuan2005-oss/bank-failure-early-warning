@@ -1,0 +1,132 @@
+{
+  "cost_calibration": {
+    "fdic_failures_with_valid_cost": 3395,
+    "median_fdic_loss_rate_pct": 20.31,
+    "mean_fdic_loss_rate_pct": 24.21,
+    "assumed_false_alarm_exam_cost_pct": 0.5,
+    "c_fn_to_c_fp_ratio": 40.6,
+    "theoretical_bayes_threshold": 0.024
+  },
+  "development_cv": {
+    "LogisticRegression_Baseline": {
+      "oof_pr_auc": 0.0476,
+      "oof_roc_auc": 0.8821,
+      "oof_brier": 0.02819,
+      "optimal_threshold_tau": 0.5,
+      "folds": [
+        {
+          "fold": 1,
+          "train_end": "19911231",
+          "val_window": "19930331..19961231",
+          "val_pos": 161,
+          "pr_auc": 0.0725,
+          "roc_auc": 0.9728
+        },
+        {
+          "fold": 2,
+          "train_end": "19951231",
+          "val_window": "19970331..20001231",
+          "val_pos": 79,
+          "pr_auc": 0.0565,
+          "roc_auc": 0.8472
+        },
+        {
+          "fold": 3,
+          "train_end": "19991231",
+          "val_window": "20010331..20041231",
+          "val_pos": 75,
+          "pr_auc": 0.0287,
+          "roc_auc": 0.8077
+        },
+        {
+          "fold": 4,
+          "train_end": "20021231",
+          "val_window": "20040331..20070930",
+          "val_pos": 27,
+          "pr_auc": 0.0046,
+          "roc_auc": 0.6585
+        }
+      ]
+    },
+    "HistGradientBoosting_Primary": {
+      "oof_pr_auc": 0.1808,
+      "oof_roc_auc": 0.941,
+      "oof_brier": 0.00053,
+      "optimal_threshold_tau": 0.0371,
+      "folds": [
+        {
+          "fold": 1,
+          "train_end": "19911231",
+          "val_window": "19930331..19961231",
+          "val_pos": 161,
+          "pr_auc": 0.2815,
+          "roc_auc": 0.9945
+        },
+        {
+          "fold": 2,
+          "train_end": "19951231",
+          "val_window": "19970331..20001231",
+          "val_pos": 79,
+          "pr_auc": 0.1485,
+          "roc_auc": 0.9242
+        },
+        {
+          "fold": 3,
+          "train_end": "19991231",
+          "val_window": "20010331..20041231",
+          "val_pos": 75,
+          "pr_auc": 0.1047,
+          "roc_auc": 0.898
+        },
+        {
+          "fold": 4,
+          "train_end": "20021231",
+          "val_window": "20040331..20070930",
+          "val_pos": 27,
+          "pr_auc": 0.0171,
+          "roc_auc": 0.9001
+        }
+      ]
+    }
+  },
+  "held_out_test_single_evaluation": {
+    "LogisticRegression_Baseline": {
+      "selected_threshold_tau": 0.5,
+      "test_pr_auc": 0.4468,
+      "test_roc_auc": 0.9742,
+      "test_brier_score": 0.07912,
+      "test_recall_at_tau": 0.9292,
+      "test_precision_at_tau": 0.0902,
+      "test_f1_at_tau": 0.1644,
+      "recall_in_top_10pct_risk_bucket": 0.9495,
+      "confusion_matrix": {
+        "TP": 1786,
+        "FP": 18021,
+        "FN": 136,
+        "TN": 389137
+      }
+    },
+    "HistGradientBoosting_Primary": {
+      "selected_threshold_tau": 0.0371,
+      "test_pr_auc": 0.6383,
+      "test_roc_auc": 0.9834,
+      "test_brier_score": 0.00269,
+      "test_recall_at_tau": 0.8486,
+      "test_precision_at_tau": 0.3308,
+      "test_f1_at_tau": 0.476,
+      "recall_in_top_10pct_risk_bucket": 0.9672,
+      "confusion_matrix": {
+        "TP": 1631,
+        "FP": 3300,
+        "FN": 291,
+        "TN": 403858
+      }
+    }
+  },
+  "spark_mllib_demo": {
+    "pyspark_mllib_available": true,
+    "mllib_features_used": 12,
+    "mllib_test_pr_auc": 0.5687,
+    "mllib_test_roc_auc": 0.9809
+  }
+}

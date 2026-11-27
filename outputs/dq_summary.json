@@ -1,0 +1,29 @@
+{
+  "raw_financial_rows": 1682739,
+  "distinct_banks_raw": 24064,
+  "duplicate_cert_repdte_removed": 0,
+  "non_positive_or_null_asset_removed": 0,
+  "negative_deposit_anomalies_sanitized": 0,
+  "negative_loan_anomalies_sanitized": 33,
+  "post_failure_rows_removed": 5637,
+  "total_fdic_failures_matched": 3585,
+  "non_failure_exits_mergers_closures": 20056,
+  "clean_panel_rows_up_to_2025Q2": 1659600,
+  "distinct_banks_clean": 24025,
+  "positive_bank_quarter_labels": 12330,
+  "positive_base_rate_pct": 0.743,
+  "field_missingness_pct": {
+    "ASSET": 0.0,
+    "DEP": 0.0,
+    "EQ": 0.25,
+    "CHBAL": 0.0,
+    "SC": 0.01,
+    "LNLSGR": 0.0,
+    "LNATRES": 0.25,
+    "NCLNLS": 0.15,
+    "ROA": 0.0,
+    "ROE": 1.05,
+    "NIMY": 0.0,
+    "RBC1AAJ": 0.0
+  }
+}

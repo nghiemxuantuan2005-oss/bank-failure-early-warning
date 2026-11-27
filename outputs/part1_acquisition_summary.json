@@ -1,0 +1,17 @@
+{
+  "download_date": "2026-11-27",
+  "quarters_count": 170,
+  "financials_rows": 1682739,
+  "incomplete_quarters": [],
+  "failures_rows": 4117,
+  "institutions_rows": 27838,
+  "storage_benchmark": {
+    "zstd_total_mb": 191.51,
+    "est_snappy_total_mb": 231.46,
+    "est_raw_csv_total_mb": 422.56,
+    "csv_to_zstd_compression_ratio": 2.21,
+    "sample_5col_read_csv_ms": 164.11,
+    "sample_5col_read_zstd_ms": 11.71,
+    "read_speedup_x": 14.01
+  }
+}

@@ -1,0 +1,257 @@
+=== BFT65B FINAL REPORT EXPERIMENTAL SUMMARY ===
+
+--- part1_acquisition_summary.json ---
+{
+  "download_date": "2026-11-27",
+  "quarters_count": 170,
+  "financials_rows": 1682739,
+  "incomplete_quarters": [],
+  "failures_rows": 4117,
+  "institutions_rows": 27838,
+  "storage_benchmark": {
+    "zstd_total_mb": 191.51,
+    "est_snappy_total_mb": 231.46,
+    "est_raw_csv_total_mb": 422.56,
+    "csv_to_zstd_compression_ratio": 2.21,
+    "sample_5col_read_csv_ms": 164.11,
+    "sample_5col_read_zstd_ms": 11.71,
+    "read_speedup_x": 14.01
+  }
+}
+
+--- dq_summary.json ---
+{
+  "raw_financial_rows": 1682739,
+  "distinct_banks_raw": 24064,
+  "duplicate_cert_repdte_removed": 0,
+  "non_positive_or_null_asset_removed": 0,
+  "negative_deposit_anomalies_sanitized": 0,
+  "negative_loan_anomalies_sanitized": 33,
+  "post_failure_rows_removed": 5637,
+  "total_fdic_failures_matched": 3585,
+  "non_failure_exits_mergers_closures": 20056,
+  "clean_panel_rows_up_to_2025Q2": 1659600,
+  "distinct_banks_clean": 24025,
+  "positive_bank_quarter_labels": 12330,
+  "positive_base_rate_pct": 0.743,
+  "field_missingness_pct": {
+    "ASSET": 0.0,
+    "DEP": 0.0,
+    "EQ": 0.25,
+    "CHBAL": 0.0,
+    "SC": 0.01,
+    "LNLSGR": 0.0,
+    "LNATRES": 0.25,
+    "NCLNLS": 0.15,
+    "ROA": 0.0,
+    "ROE": 1.05,
+    "NIMY": 0.0,
+    "RBC1AAJ": 0.0
+  }
+}
+
+--- part3_benchmark.json ---
+{
+  "rows_processed": 1659600,
+  "polars_lazy_wall_sec": 2.02,
+  "pandas_wall_sec": 6.93,
+  "polars_speedup_vs_pandas_x": 3.43,
+  "pandas_python_heap_peak_mb": 382.83,
+  "polars_python_heap_peak_mb": 0.0,
+  "pyspark_verification": {
+    "pyspark_available": true,
+    "pyspark_wall_sec": 51.729,
+    "max_abs_diff_eq_to_asset": 0.0,
+    "max_abs_diff_asset_growth_4q": 0.0,
+    "max_abs_diff_eq_zscore_q": 8.526512829121202e-14,
+    "catalyst_plan_excerpt": "== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- Project [CERT#0L, REPDTE#1, ASSET#3, EQ#6, NCLNLS#16, LNLSGR#10, CHBAL#8, SC#9, ROA#28, eq_to_asset#43, npl_ratio#44, asset_growth_4q#45, eq_ratio_chg_4q#47, ((eq_to_asset#43 - _we0#60) / (_we1#61 + 1.0E-8)) AS eq_zscore_q#49]\n   +- Window [avg(eq_to_asset#43) windowspecdefinition(REPDTE#1, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#60, stddev_samp(eq_to_asset#43) windowspecdefinition(REPDTE#1, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#61], [REPDTE#1]\n      +- Sort [REPDTE#1 ASC NULLS FIRST], false, 0\n         +- Exchange hashpartitioning(REPDTE#1, 16), ENSURE_REQUIREMENTS, [plan_id=27]\n            +- Project [CERT#0L, REPDTE#1, ASSET#3, EQ#6, NCLNLS#16, LNLSGR#10, CHBAL#8, SC#9, ROA#28, eq_to_asset#43, npl_ratio#44, ((ASSET#3 / _we0#46) - 1.0) AS asset_growth_4q#45, (eq_to_asset#43 - _we0#48) AS eq_ratio_chg_4q#47]\n               +- Window [lag(ASSET#3, -4, null) windowspecdefinition(CERT#0L, REPDTE#1 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -4, -4)) AS _we0#46, lag(eq_to_asset#43, -4, null) windowspecdefinition(CERT#0L, REPDTE#1 "
+  }
+}
+
+--- part4_split_summary.json ---
+{
+  "num_features": 37,
+  "feature_names": [
+    "eq_to_asset",
+    "tier1_rbc",
+    "total_rbc",
+    "eq_chg_1q",
+    "eq_chg_4q",
+    "npl_ratio",
+    "p3_ratio",
+    "p9_ratio",
+    "na_ratio",
+    "ore_ratio",
+    "reserve_coverage",
+    "net_chargeoff_rate",
+    "npl_chg_4q",
+    "cost_to_income",
+    "nonii_share",
+    "overhead_to_asset",
+    "asset_growth_1q",
+    "asset_growth_4q",
+    "loan_growth_4q",
+    "ROA",
+    "ROE",
+    "NIMY",
+    "net_int_margin_calc",
+    "provision_to_asset",
+    "roa_chg_4q",
+    "roa_vol_4q",
+    "cash_to_asset",
+    "liquid_to_asset",
+    "loan_to_deposit",
+    "core_deposit_ratio",
+    "brokered_dep_ratio",
+    "liq_chg_4q",
+    "log_asset",
+    "eq_zscore_q",
+    "npl_zscore_q",
+    "roa_zscore_q",
+    "liq_zscore_q"
+  ],
+  "dev_period": "1984Q1 -> 2007Q3 (<= 20070930)",
+  "gap_period": "2007Q4 -> 2008Q3 (4 quarters embargo)",
+  "test_period": "2008Q4 -> 2025Q2 (>= 20081231)",
+  "dev_rows": 1216315,
+  "dev_pos_labels": 10124,
+  "dev_unique_failed_banks": 2663,
+  "gap_rows_excluded": 34205,
+  "test_rows": 409080,
+  "test_pos_labels": 1922,
+  "test_unique_failed_banks": 528
+}
+
+--- metrics.json ---
+{
+  "cost_calibration": {
+    "fdic_failures_with_valid_cost": 3395,
+    "median_fdic_loss_rate_pct": 20.31,
+    "mean_fdic_loss_rate_pct": 24.21,
+    "assumed_false_alarm_exam_cost_pct": 0.5,
+    "c_fn_to_c_fp_ratio": 40.6,
+    "theoretical_bayes_threshold": 0.024
+  },
+  "development_cv": {
+    "LogisticRegression_Baseline": {
+      "oof_pr_auc": 0.0476,
+      "oof_roc_auc": 0.8821,
+      "oof_brier": 0.02819,
+      "optimal_threshold_tau": 0.5,
+      "folds": [
+        {
+          "fold": 1,
+          "train_end": "19911231",
+          "val_window": "19930331..19961231",
+          "val_pos": 161,
+          "pr_auc": 0.0725,
+          "roc_auc": 0.9728
+        },
+        {
+          "fold": 2,
+          "train_end": "19951231",
+          "val_window": "19970331..20001231",
+          "val_pos": 79,
+          "pr_auc": 0.0565,
+          "roc_auc": 0.8472
+        },
+        {
+          "fold": 3,
+          "train_end": "19991231",
+          "val_window": "20010331..20041231",
+          "val_pos": 75,
+          "pr_auc": 0.0287,
+          "roc_auc": 0.8077
+        },
+        {
+          "fold": 4,
+          "train_end": "20021231",
+          "val_window": "20040331..20070930",
+          "val_pos": 27,
+          "pr_auc": 0.0046,
+          "roc_auc": 0.6585
+        }
+      ]
+    },
+    "HistGradientBoosting_Primary": {
+      "oof_pr_auc": 0.1808,
+      "oof_roc_auc": 0.941,
+      "oof_brier": 0.00053,
+      "optimal_threshold_tau": 0.0371,
+      "folds": [
+        {
+          "fold": 1,
+          "train_end": "19911231",
+          "val_window": "19930331..19961231",
+          "val_pos": 161,
+          "pr_auc": 0.2815,
+          "roc_auc": 0.9945
+        },
+        {
+          "fold": 2,
+          "train_end": "19951231",
+          "val_window": "19970331..20001231",
+          "val_pos": 79,
+          "pr_auc": 0.1485,
+          "roc_auc": 0.9242
+        },
+        {
+          "fold": 3,
+          "train_end": "19991231",
+          "val_window": "20010331..20041231",
+          "val_pos": 75,
+          "pr_auc": 0.1047,
+          "roc_auc": 0.898
+        },
+        {
+          "fold": 4,
+          "train_end": "20021231",
+          "val_window": "20040331..20070930",
+          "val_pos": 27,
+          "pr_auc": 0.0171,
+          "roc_auc": 0.9001
+        }
+      ]
+    }
+  },
+  "held_out_test_single_evaluation": {
+    "LogisticRegression_Baseline": {
+      "selected_threshold_tau": 0.5,
+      "test_pr_auc": 0.4468,
+      "test_roc_auc": 0.9742,
+      "test_brier_score": 0.07912,
+      "test_recall_at_tau": 0.9292,
+      "test_precision_at_tau": 0.0902,
+      "test_f1_at_tau": 0.1644,
+      "recall_in_top_10pct_risk_bucket": 0.9495,
+      "confusion_matrix": {
+        "TP": 1786,
+        "FP": 18021,
+        "FN": 136,
+        "TN": 389137
+      }
+    },
+    "HistGradientBoosting_Primary": {
+      "selected_threshold_tau": 0.0371,
+      "test_pr_auc": 0.6383,
+      "test_roc_auc": 0.9834,
+      "test_brier_score": 0.00269,
+      "test_recall_at_tau": 0.8486,
+      "test_precision_at_tau": 0.3308,
+      "test_f1_at_tau": 0.476,
+      "recall_in_top_10pct_risk_bucket": 0.9672,
+      "confusion_matrix": {
+        "TP": 1631,
+        "FP": 3300,
+        "FN": 291,
+        "TN": 403858
+      }
+    }
+  },
+  "spark_mllib_demo": {
+    "pyspark_mllib_available": true,
+    "mllib_features_used": 12,
+    "mllib_test_pr_auc": 0.5687,
+    "mllib_test_roc_auc": 0.9809
+  }
+}

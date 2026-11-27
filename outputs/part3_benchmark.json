@@ -1,0 +1,16 @@
+{
+  "rows_processed": 1659600,
+  "polars_lazy_wall_sec": 2.02,
+  "pandas_wall_sec": 6.93,
+  "polars_speedup_vs_pandas_x": 3.43,
+  "pandas_python_heap_peak_mb": 382.83,
+  "polars_python_heap_peak_mb": 0.0,
+  "pyspark_verification": {
+    "pyspark_available": true,
+    "pyspark_wall_sec": 51.729,
+    "max_abs_diff_eq_to_asset": 0.0,
+    "max_abs_diff_asset_growth_4q": 0.0,
+    "max_abs_diff_eq_zscore_q": 8.526512829121202e-14,
+    "catalyst_plan_excerpt": "== Physical Plan ==\nAdaptiveSparkPlan isFinalPlan=false\n+- Project [CERT#0L, REPDTE#1, ASSET#3, EQ#6, NCLNLS#16, LNLSGR#10, CHBAL#8, SC#9, ROA#28, eq_to_asset#43, npl_ratio#44, asset_growth_4q#45, eq_ratio_chg_4q#47, ((eq_to_asset#43 - _we0#60) / (_we1#61 + 1.0E-8)) AS eq_zscore_q#49]\n   +- Window [avg(eq_to_asset#43) windowspecdefinition(REPDTE#1, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we0#60, stddev_samp(eq_to_asset#43) windowspecdefinition(REPDTE#1, specifiedwindowframe(RowFrame, unboundedpreceding$(), unboundedfollowing$())) AS _we1#61], [REPDTE#1]\n      +- Sort [REPDTE#1 ASC NULLS FIRST], false, 0\n         +- Exchange hashpartitioning(REPDTE#1, 16), ENSURE_REQUIREMENTS, [plan_id=27]\n            +- Project [CERT#0L, REPDTE#1, ASSET#3, EQ#6, NCLNLS#16, LNLSGR#10, CHBAL#8, SC#9, ROA#28, eq_to_asset#43, npl_ratio#44, ((ASSET#3 / _we0#46) - 1.0) AS asset_growth_4q#45, (eq_to_asset#43 - _we0#48) AS eq_ratio_chg_4q#47]\n               +- Window [lag(ASSET#3, -4, null) windowspecdefinition(CERT#0L, REPDTE#1 ASC NULLS FIRST, specifiedwindowframe(RowFrame, -4, -4)) AS _we0#46, lag(eq_to_asset#43, -4, null) windowspecdefinition(CERT#0L, REPDTE#1 "
+  }
+}
